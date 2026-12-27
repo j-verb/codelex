@@ -41,7 +41,10 @@ are not needed to use the reference.
 ./build/codelex list --lang python
 ```
 
-With no arguments, CodeLex opens an interactive dictionary.
+With no arguments, CodeLex opens an interactive dictionary. The language tabs
+highlight the active language, and the results and reference panels use
+language-specific accents. The reference prioritizes its signature and code
+example, and the layout stacks vertically in narrow terminal panes.
 
 | Key | Action |
 | --- | --- |
@@ -113,14 +116,17 @@ Linux Explorer.
 - Compare "write a file" in the terminal and via the CLI.
 - Verify exact names, including go.mod, Cargo.toml, os.ReadFile, and `?`.
 - Open a project file or package entry, examine its syntax and scroll.
-- Check resizing and no-match behavior; quit with Esc.
+- Check the colored tabs, selection highlight, code blocks and bordered
+  panels at wide and narrow terminal sizes. Check scrolling and no-match
+  behavior; quit with Esc.
 - Repeat search offline.
 - Compare "connect sqlite database", "sort a list", "read csv",
   "run external command", "split text", and "check file exists".
 - Browse with no query and confirm all 256 entries are accessible.
 
 The initial 108-entry preview was built and tested locally by the project
-owner. The 256-entry expansion awaits local build and test verification. The initial dictionary is
+owner. The 256-entry expansion passed the owner's local build and tests before
+this terminal layout revision; the revised interface awaits another local check. The initial dictionary is
 not a full index of standard libraries or package registries. Future work
 includes documentation imports, broader catalog coverage, better search
 evaluation, and optional project-language detection. No AI integration is
