@@ -14,17 +14,16 @@ Go 1.23 or newer is required. From the repository root:
 
 ```sh
 go version
-go mod tidy
-gofmt -w cmd internal
+go mod download
 mkdir -p build
 go build -o build/codelex ./cmd/codelex
 go test ./...
 go vet ./...
 ```
 
-The first `go mod tidy` needs internet access to download the pinned modules
-and generate go.sum. Review and commit the generated module files after your
-local build and tests succeed. The pure-Go SQLite driver includes FTS5 and
+The first `go mod download` needs internet access to fetch the pinned modules
+recorded in `go.mod` and `go.sum`. Run `go mod tidy` after dependency changes
+and review the resulting module files. The pure-Go SQLite driver includes FTS5 and
 does not require an external SQLite executable. Python and Rust installations
 are not needed to use the reference.
 
