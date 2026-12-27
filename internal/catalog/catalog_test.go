@@ -25,7 +25,7 @@ func TestCatalog(t *testing.T) {
 		}
 	}
 	for _, lang := range Languages {
-		if counts[lang] < 30 {
+		if counts[lang] < 80 {
 			t.Errorf("%s has only %d entries", lang, counts[lang])
 		}
 	}

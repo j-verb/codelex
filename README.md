@@ -60,7 +60,10 @@ function is interchangeable.
 
 ## Catalog
 
-The first preview includes 108 curated entries: 38 Go, 31 Python, 39 Rust.
+The expanded preview includes 256 curated entries: 83 Go, 80 Python, 93 Rust.
+New coverage includes collections, strings, regular expressions, directory
+traversal, temporary files, CSV, SQLite, concurrency primitives, error
+handling, subprocesses, time, hashing, debugging, testing and developer tools.
 It covers common operations, language constructs, workspace and project files,
 dependency tools, standard-library packages, and a few widely used external
 crates. Examples and source links are informational, never executed or opened
@@ -98,7 +101,7 @@ rebuilding the binary.
 
 The search design follows Linux Explorer's Go preview. CodeLex includes its
 own adapted implementation for now so you can build it independently of the
-unmerged Linux Explorer branch. Extracting a single common module can follow
+Linux Explorer repository. Extracting a single common module can follow
 once both interfaces and tests are stable. GPL-3.0 licensing is retained from
 Linux Explorer.
 
@@ -113,8 +116,12 @@ Linux Explorer.
 - Open a project file or package entry, examine its syntax and scroll.
 - Check resizing and no-match behavior; quit with Esc.
 - Repeat search offline.
+- Compare "connect sqlite database", "sort a list", "read csv",
+  "run external command", "split text", and "check file exists".
+- Browse with no query and confirm all 256 entries are accessible.
 
-This preview is not yet compiled or unit-tested. The initial dictionary is
+The initial 108-entry preview was built and tested locally by the project
+owner. The 256-entry expansion awaits local build and test verification. The initial dictionary is
 not a full index of standard libraries or package registries. Future work
 includes documentation imports, broader catalog coverage, better search
 evaluation, and optional project-language detection. No AI integration is

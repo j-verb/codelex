@@ -15,7 +15,7 @@ import (
 	"github.com/j-verb/codelex/internal/reference"
 )
 
-const resultLimit = 200
+const resultLimit = 500
 
 var (
 	titleStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("42"))
