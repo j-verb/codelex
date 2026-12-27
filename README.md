@@ -14,17 +14,16 @@ Go 1.23 or newer is required. From the repository root:
 
 ```sh
 go version
-go mod tidy
-gofmt -w cmd internal
+go mod download
 mkdir -p build
 go build -o build/codelex ./cmd/codelex
 go test ./...
 go vet ./...
 ```
 
-The first `go mod tidy` needs internet access to download the pinned modules
-and generate go.sum. Review and commit the generated module files after your
-local build and tests succeed. The pure-Go SQLite driver includes FTS5 and
+The first `go mod download` needs internet access to fetch the pinned modules
+recorded in `go.mod` and `go.sum`. Run `go mod tidy` after dependency changes
+and review the resulting module files. The pure-Go SQLite driver includes FTS5 and
 does not require an external SQLite executable. Python and Rust installations
 are not needed to use the reference.
 
@@ -98,7 +97,7 @@ rebuilding the binary.
 
 The search design follows Linux Explorer's Go preview. CodeLex includes its
 own adapted implementation for now so you can build it independently of the
-unmerged Linux Explorer branch. Extracting a single common module can follow
+Linux Explorer repository. Extracting a single common module can follow
 once both interfaces and tests are stable. GPL-3.0 licensing is retained from
 Linux Explorer.
 
@@ -114,7 +113,8 @@ Linux Explorer.
 - Check resizing and no-match behavior; quit with Esc.
 - Repeat search offline.
 
-This preview is not yet compiled or unit-tested. The initial dictionary is
+The project owner built and tested the 108-entry preview locally and reported
+all tests passing. Automated CI has not yet been configured. The initial dictionary is
 not a full index of standard libraries or package registries. Future work
 includes documentation imports, broader catalog coverage, better search
 evaluation, and optional project-language detection. No AI integration is
