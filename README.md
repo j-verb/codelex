@@ -124,10 +124,10 @@ Linux Explorer.
   "run external command", "split text", and "check file exists".
 - Browse with no query and confirm all 256 entries are accessible.
 
-The initial 108-entry preview was built and tested locally by the project
-owner. The 256-entry expansion passed the owner's local build and tests before
-this terminal layout revision; the revised interface awaits another local check. The initial dictionary is
-not a full index of standard libraries or package registries. Future work
+The project owner reported successful local builds and tests for the initial
+and expanded previews and approved the revised terminal layout. Automated CI
+verification is not yet configured. The dictionary is not a full index of
+standard libraries or package registries. Future work
 includes documentation imports, broader catalog coverage, better search
 evaluation, and optional project-language detection. No AI integration is
 planned.
