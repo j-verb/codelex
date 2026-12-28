@@ -41,7 +41,10 @@ are not needed to use the reference.
 ./build/codelex list --lang python
 ```
 
-With no arguments, CodeLex opens an interactive dictionary.
+With no arguments, CodeLex opens an interactive dictionary. The language tabs
+highlight the active language, and the results and reference panels use
+language-specific accents. The reference prioritizes its signature and code
+example, and the layout stacks vertically in narrow terminal panes.
 
 | Key | Action |
 | --- | --- |
@@ -59,7 +62,10 @@ function is interchangeable.
 
 ## Catalog
 
-The first preview includes 108 curated entries: 38 Go, 31 Python, 39 Rust.
+The expanded preview includes 256 curated entries: 83 Go, 80 Python, 93 Rust.
+New coverage includes collections, strings, regular expressions, directory
+traversal, temporary files, CSV, SQLite, concurrency primitives, error
+handling, subprocesses, time, hashing, debugging, testing and developer tools.
 It covers common operations, language constructs, workspace and project files,
 dependency tools, standard-library packages, and a few widely used external
 crates. Examples and source links are informational, never executed or opened
@@ -110,12 +116,18 @@ Linux Explorer.
 - Compare "write a file" in the terminal and via the CLI.
 - Verify exact names, including go.mod, Cargo.toml, os.ReadFile, and `?`.
 - Open a project file or package entry, examine its syntax and scroll.
-- Check resizing and no-match behavior; quit with Esc.
+- Check the colored tabs, selection highlight, code blocks and bordered
+  panels at wide and narrow terminal sizes. Check scrolling and no-match
+  behavior; quit with Esc.
 - Repeat search offline.
+- Compare "connect sqlite database", "sort a list", "read csv",
+  "run external command", "split text", and "check file exists".
+- Browse with no query and confirm all 256 entries are accessible.
 
-The project owner built and tested the 108-entry preview locally and reported
-all tests passing. Automated CI has not yet been configured. The initial dictionary is
-not a full index of standard libraries or package registries. Future work
+The project owner reported successful local builds and tests for the initial
+and expanded previews and approved the revised terminal layout. Automated CI
+verification is not yet configured. The dictionary is not a full index of
+standard libraries or package registries. Future work
 includes documentation imports, broader catalog coverage, better search
 evaluation, and optional project-language detection. No AI integration is
 planned.

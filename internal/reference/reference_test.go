@@ -88,3 +88,61 @@ func TestDuplicateIDs(t *testing.T) {
 		t.Fatal("duplicate IDs must fail")
 	}
 }
+
+// Expanded task queries guard against regressions in cross-language relevance.
+func TestExpandedTasks(t *testing.T) {
+	ctx := context.Background()
+	entries, err := catalog.Entries()
+	if err != nil {
+		t.Fatal(err)
+	}
+	idx, err := reference.New(ctx, entries)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer idx.Close()
+	all, err := idx.Search(ctx, "", "", 500)
+	if err != nil || len(all) != len(entries) {
+		t.Fatalf("browse: got %d entries, expected %d; %v", len(all), len(entries), err)
+	}
+	tests := []struct{ query, lang, want string }{
+		{"sort a list", "go", "slices.Sort"},
+		{"sort a list", "python", "sorted"},
+		{"sort a list", "rust", "slice::sort"},
+		{"connect sqlite database", "go", "database/sql"},
+		{"connect sqlite database", "python", "sqlite3.connect"},
+		{"connect sqlite database", "rust", "rusqlite::Connection"},
+		{"read csv", "go", "csv.Reader"},
+		{"read csv", "python", "csv.DictReader"},
+		{"read csv", "rust", "csv::Reader"},
+		{"run external command", "go", "exec.Command"},
+		{"run external command", "python", "subprocess.run"},
+		{"run external command", "rust", "std::process::Command"},
+		{"split text", "go", "strings.Split"},
+		{"split text", "python", "str.split"},
+		{"split text", "rust", "str::split"},
+		{"check file exists", "go", "os.Stat"},
+		{"check file exists", "python", "pathlib.Path.exists"},
+		{"check file exists", "rust", "Path::try_exists"},
+		{"current working directory", "go", "os.Getwd"},
+		{"current working directory", "python", "pathlib.Path.cwd"},
+		{"current working directory", "rust", "std::env::current_dir"},
+		{"create temporary file", "go", "os.CreateTemp"},
+		{"create temporary file", "python", "tempfile.TemporaryDirectory"},
+		{"create temporary file", "rust", "tempfile::tempdir"},
+	}
+	for _, tc := range tests {
+		t.Run(tc.lang+"/"+tc.query, func(t *testing.T) {
+			results, err := idx.Search(ctx, tc.query, tc.lang, 15)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, entry := range results {
+				if entry.Name == tc.want {
+					return
+				}
+			}
+			t.Errorf("expected %s in first 15 results for %q; got %v", tc.want, tc.query, results)
+		})
+	}
+}
