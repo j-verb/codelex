@@ -15,8 +15,12 @@ func TestCLI(t *testing.T) {
 		{[]string{"show", "go.work"}, []string{"go work init", "Signature/syntax"}},
 		{[]string{"show", "os.ReadFile", "--lang", "go"}, []string{"os.ReadFile", "[]byte"}},
 		{[]string{"--lang=python", "search", "parse JSON"}, []string{"json.loads"}},
-		{[]string{"compare", "write a file"}, []string{"=== Go ===", "=== Python ===", "=== Rust ==="}},
+		{[]string{"compare", "write a file"}, []string{"=== Go ===", "=== Python ===", "=== Rust ===", "=== SQL ==="}},
 		{[]string{"list", "--lang", "rust"}, []string{"Cargo.toml"}},
+		{[]string{"list", "--lang", "sql"}, []string{"CREATE TABLE", "PostgreSQL CREATE TRIGGER", "SQLite CREATE TRIGGER"}},
+		{[]string{"show", "LEFT JOIN", "--lang", "sql"}, []string{"PostgreSQL + SQLite", "LEFT JOIN orders"}},
+		{[]string{"search", "list tables", "--lang", "sql"}, []string{"psql list tables", "SQLite .tables"}},
+		{[]string{"compare", "database transaction commit"}, []string{"=== SQL ===", "COMMIT"}},
 		{[]string{"search", "zzzzunknown"}, []string{"No matches"}},
 	}
 	for _, tc := range tests {
