@@ -1,4 +1,4 @@
-// Package catalog embeds curated Go, Python, and Rust documentation records.
+// Package catalog embeds curated Go, Python, Rust, and SQL documentation records.
 package catalog
 
 import (
@@ -9,7 +9,7 @@ import (
 	"github.com/j-verb/codelex/internal/reference"
 )
 
-//go:embed go.json python.json rust.json
+//go:embed go.json python.json rust.json sql.json
 var dictionary embed.FS
 
 func Entries() ([]reference.Entry, error) {
