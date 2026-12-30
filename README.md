@@ -1,6 +1,6 @@
 # CodeLex
 
-An offline terminal dictionary for programming. Search for what you want to
+An offline terminal dictionary for programming and SQL database development. Search for what you want to
 accomplish, find the relevant function, package, project file or concept, and
 read its definition, syntax and example without leaving your terminal.
 
@@ -32,6 +32,10 @@ are not needed to use the reference.
 ```sh
 ./build/codelex
 ./build/codelex --lang go
+./build/codelex --lang sql
+./build/codelex search "join tables" --lang sql
+./build/codelex search "list tables" --lang sql
+./build/codelex show "LEFT JOIN" --lang sql
 ./build/codelex search "create a workspace"
 ./build/codelex search "handle errors" --lang rust
 ./build/codelex show os.ReadFile
@@ -50,26 +54,40 @@ example, and the layout stacks vertically in narrow terminal panes.
 | --- | --- |
 | Type | Update live search |
 | Up / Down (Ctrl+P / Ctrl+N) | Select a result |
-| Tab | Cycle All, Go, Python, Rust |
+| Tab | Cycle All, Go, Python, Rust, SQL |
 | F3 | Toggle cross-language comparison (top three matches per language) |
 | Page Up / Page Down | Scroll the selected reference |
 | Esc / Ctrl+C | Quit |
 
 Enter the same task in comparison mode to see independently ranked Go,
-Python, and Rust matches. The direct CLI compare command prints detailed
+Python, Rust and SQL matches. The direct CLI compare command prints detailed
 entries in language groups. It is not a promise that every matching
 function is interchangeable.
 
 ## Catalog
 
-The expanded catalog includes 355 curated entries: 115 Go, 113 Python, 127 Rust.
+The catalog includes 485 curated entries: 115 Go, 113 Python, 127 Rust, and 130 SQL.
 Coverage includes collections, strings, regular expressions, directory
 traversal, temporary files, CSV, SQLite, concurrency primitives, error
 handling, subprocesses, time, hashing, debugging, testing and developer tools.
-The latest 99 entries extend parameterized SQL queries, transactions, prepared
+The programming-language entries cover parameterized SQL queries, transactions, prepared
 statements, nullable values, result iteration, collection operations, text
-conversion, file metadata, testing and build tooling. These are language-specific
-database APIs, not a separate SQL-language catalog.
+conversion, file metadata, testing and build tooling.
+
+The SQL tab covers SELECT, joins, CTEs, aggregates, window functions, DML,
+schema design, indexes, constraints, transactions, PostgreSQL functions,
+procedures, triggers, query plans, SQLite pragmas, and psql/sqlite3 shell tools.
+Each SQL entry explicitly labels PostgreSQL + SQLite, PostgreSQL, SQLite,
+psql CLI, or sqlite3 CLI, with version notes and warnings where appropriate.
+The catalog is a reference only: CodeLex never executes examples or connects
+to an external database. SQL examples assume illustrative tables such as
+users, orders, products, employees and departments. Command-line examples
+are labeled separately from SQL statements.
+
+For a tmux pane dedicated to the database reference, start it with
+`./build/codelex --lang sql`. Tab still switches to the other languages.
+The compact layout supports panes of at least 35 columns by 12 rows; enlarge
+the pane if you need more room to read longer examples.
 It covers common operations, language constructs, workspace and project files,
 dependency tools, standard-library packages, and a few widely used external
 crates. Examples and source links are informational, never executed or opened
@@ -115,7 +133,10 @@ Linux Explorer.
 
 - Run the build, unit tests and go vet commands above.
 - Search "read a file" using all languages, then use Tab.
-- Search for "create a workspace" in each language.
+- Search for "create a workspace" in Go, Python and Rust.
+- Open SQL directly using `--lang sql`; search "join tables", "list tables",
+  "database transaction commit", "foreign key", and "running total".
+- Verify SQL and Compare tabs remain visible at 35 columns.
 - Search "parse JSON" and "install a dependency".
 - Compare "write a file" in the terminal and via the CLI.
 - Verify exact names, including go.mod, Cargo.toml, os.ReadFile, and `?`.
@@ -126,7 +147,12 @@ Linux Explorer.
 - Repeat search offline.
 - Compare "connect sqlite database", "sort a list", "read csv",
   "run external command", "split text", and "check file exists".
-- Browse with no query and confirm all 355 entries are accessible.
+- Browse with no query and confirm all 485 entries are accessible.
+
+Shared and SQLite-specific SQL examples are exercised against disposable
+in-memory SQLite fixtures in the catalog tests. PostgreSQL-only statements
+and external CLI examples require their own environments and are not executed
+by CodeLex or this test suite.
 
 The project owner reported successful local builds and tests for the initial
 and expanded previews and approved the revised terminal layout. Automated CI
