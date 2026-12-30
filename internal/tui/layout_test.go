@@ -59,3 +59,40 @@ func TestCodeWrapRetainsContents(t *testing.T) {
 		}
 	}
 }
+
+func TestSQLLayoutFitsTmuxPane(t *testing.T) {
+	entries, err := catalog.Entries()
+	if err != nil {
+		t.Fatal(err)
+	}
+	idx, err := reference.New(context.Background(), entries)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer idx.Close()
+	m := New(idx, "sql")
+	m.input.SetValue("LEFT JOIN")
+	m.refreshResults()
+	for _, size := range []struct{ width, height int }{
+		{35, 12}, {40, 20}, {45, 18}, {60, 24}, {80, 24}, {120, 32},
+	} {
+		next, _ := m.Update(tea.WindowSizeMsg{Width: size.width, Height: size.height})
+		m = next.(Model)
+		view := m.View()
+		if lipgloss.Width(view) > size.width || lipgloss.Height(view) > size.height {
+			t.Errorf("pane %dx%d: overflow %dx%d", size.width, size.height, lipgloss.Width(view), lipgloss.Height(view))
+		}
+		for _, label := range []string{"SQL", "LEFT JOIN", "Results", "Reference"} {
+			if !strings.Contains(view, label) {
+				t.Errorf("pane %dx%d missing %s", size.width, size.height, label)
+			}
+		}
+		compareLabel := "Compare"
+		if size.width < 45 {
+			compareLabel = "Cmp"
+		}
+		if !strings.Contains(view, compareLabel) {
+			t.Errorf("pane %dx%d missing %s tab", size.width, size.height, compareLabel)
+		}
+	}
+}

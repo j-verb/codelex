@@ -94,16 +94,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, nil
 		case "tab":
 			m.compare = false
-			switch m.lang {
-			case "":
-				m.lang = "go"
-			case "go":
-				m.lang = "python"
-			case "python":
-				m.lang = "rust"
-			default:
-				m.lang = ""
-			}
+			m.lang = catalog.NextLanguage(m.lang)
 			m.refreshResults()
 			return m, nil
 		case "f3":
@@ -122,4 +113,3 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	}
 	return m, cmd
 }
-

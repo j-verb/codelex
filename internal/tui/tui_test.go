@@ -44,8 +44,8 @@ func TestNavigationAndFilters(t *testing.T) {
 	for _, e := range m.results {
 		domains[e.Domain] = true
 	}
-	if !m.compare || len(domains) != 3 || len(m.results) > 9 {
-		t.Fatalf("compare should return up to 3 per language: %v", domains)
+	if !m.compare || !domains["go"] || !domains["python"] || !domains["rust"] || len(m.results) > 3*len(catalog.Languages) {
+		t.Fatalf("compare should return up to 3 per language including the programming languages: %v", domains)
 	}
 	update(tea.KeyMsg{Type: tea.KeyTab})
 	if m.compare || m.lang != "python" {
@@ -58,5 +58,40 @@ func TestNavigationAndFilters(t *testing.T) {
 	update(tea.WindowSizeMsg{Width: 50, Height: 20})
 	if m.wide() {
 		t.Fatal("expected stacked layout")
+	}
+}
+
+func TestSQLTab(t *testing.T) {
+	entries, err := catalog.Entries()
+	if err != nil {
+		t.Fatal(err)
+	}
+	idx, err := reference.New(context.Background(), entries)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer idx.Close()
+	m := New(idx, "")
+	for _, expected := range []string{"go", "python", "rust", "sql"} {
+		next, _ := m.Update(tea.KeyMsg{Type: tea.KeyTab})
+		m = next.(Model)
+		if m.lang != expected {
+			t.Fatalf("Tab: want %s, got %s", expected, m.lang)
+		}
+	}
+	next, _ := m.Update(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune("LEFT JOIN")})
+	m = next.(Model)
+	if len(m.results) == 0 || m.results[0].Name != "LEFT JOIN" || m.results[0].Domain != "sql" {
+		t.Fatalf("SQL search did not find exact JOIN: %v", m.results)
+	}
+	for _, result := range m.results {
+		if result.Domain != "sql" {
+			t.Fatalf("wrong domain: %s", result.Domain)
+		}
+	}
+	next, _ = m.Update(tea.KeyMsg{Type: tea.KeyTab})
+	m = next.(Model)
+	if m.lang != "" {
+		t.Fatal("SQL should cycle back to All")
 	}
 }

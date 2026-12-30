@@ -2,7 +2,7 @@ package catalog
 
 import "strings"
 
-var Languages = []string{"go", "python", "rust"}
+var Languages = []string{"go", "python", "rust", "sql"}
 
 func LanguageName(domain string) string {
 	switch domain {
@@ -12,6 +12,8 @@ func LanguageName(domain string) string {
 		return "Python"
 	case "rust":
 		return "Rust"
+	case "sql":
+		return "SQL"
 	default:
 		return "All languages"
 	}
@@ -27,7 +29,22 @@ func ParseLanguage(value string) (string, bool) {
 		return "python", true
 	case "rust", "rs":
 		return "rust", true
+	case "sql":
+		return "sql", true
 	default:
 		return "", false
 	}
+}
+
+// NextLanguage cycles All and the available catalog domains in display order.
+func NextLanguage(domain string) string {
+	if domain == "" {
+		return Languages[0]
+	}
+	for i, lang := range Languages {
+		if domain == lang && i+1 < len(Languages) {
+			return Languages[i+1]
+		}
+	}
+	return ""
 }

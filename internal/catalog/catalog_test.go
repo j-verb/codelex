@@ -24,8 +24,9 @@ func TestCatalog(t *testing.T) {
 			t.Errorf("incomplete record: %q", e.ID)
 		}
 	}
+	minimum := map[string]int{"go": 115, "python": 113, "rust": 127, "sql": 130}
 	for _, lang := range Languages {
-		if counts[lang] < 80 {
+		if counts[lang] < minimum[lang] {
 			t.Errorf("%s has only %d entries", lang, counts[lang])
 		}
 	}
