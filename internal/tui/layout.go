@@ -12,25 +12,25 @@ import (
 
 var (
 	brandStyle = lipgloss.NewStyle().Bold(true).
-		Foreground(lipgloss.AdaptiveColor{Light: "#087853", Dark: "#54D6A1"})
+			Foreground(lipgloss.AdaptiveColor{Light: "#087853", Dark: "#54D6A1"})
 	mutedStyle = lipgloss.NewStyle().
-		Foreground(lipgloss.AdaptiveColor{Light: "#52616D", Dark: "#A1AEBB"})
+			Foreground(lipgloss.AdaptiveColor{Light: "#52616D", Dark: "#A1AEBB"})
 	borderStyle = lipgloss.NewStyle().
-		Foreground(lipgloss.AdaptiveColor{Light: "#A7B5BC", Dark: "#405261"})
+			Foreground(lipgloss.AdaptiveColor{Light: "#A7B5BC", Dark: "#405261"})
 	sectionStyle = brandStyle
-	tabStyle = lipgloss.NewStyle().Padding(0, 1).
-		Foreground(lipgloss.AdaptiveColor{Light: "#40515C", Dark: "#B5C0C9"})
+	tabStyle     = lipgloss.NewStyle().Padding(0, 1).
+			Foreground(lipgloss.AdaptiveColor{Light: "#40515C", Dark: "#B5C0C9"})
 	activeTabStyle = lipgloss.NewStyle().Padding(0, 1).Bold(true).
-		Foreground(lipgloss.Color("#FFFFFF")).
-		Background(lipgloss.AdaptiveColor{Light: "#087853", Dark: "#17664C"})
+			Foreground(lipgloss.Color("#FFFFFF")).
+			Background(lipgloss.AdaptiveColor{Light: "#087853", Dark: "#17664C"})
 	selectedStyle = lipgloss.NewStyle().Bold(true).
-		Foreground(lipgloss.AdaptiveColor{Light: "#123A48", Dark: "#E8F7FF"}).
-		Background(lipgloss.AdaptiveColor{Light: "#D9EAF0", Dark: "#20475D"})
+			Foreground(lipgloss.AdaptiveColor{Light: "#123A48", Dark: "#E8F7FF"}).
+			Background(lipgloss.AdaptiveColor{Light: "#D9EAF0", Dark: "#20475D"})
 	codeStyle = lipgloss.NewStyle().
-		Foreground(lipgloss.AdaptiveColor{Light: "#1B3547", Dark: "#DAE8F2"}).
-		Background(lipgloss.AdaptiveColor{Light: "#EDF2F5", Dark: "#17232E"})
+			Foreground(lipgloss.AdaptiveColor{Light: "#1B3547", Dark: "#DAE8F2"}).
+			Background(lipgloss.AdaptiveColor{Light: "#EDF2F5", Dark: "#17232E"})
 	noteStyle = lipgloss.NewStyle().
-		Foreground(lipgloss.AdaptiveColor{Light: "#8A5115", Dark: "#F4C77D"})
+			Foreground(lipgloss.AdaptiveColor{Light: "#8A5115", Dark: "#F4C77D"})
 )
 
 func languageStyle(domain string) lipgloss.Style {
@@ -44,6 +44,9 @@ func languageStyle(domain string) lipgloss.Style {
 	case "rust":
 		return lipgloss.NewStyle().Bold(true).
 			Foreground(lipgloss.AdaptiveColor{Light: "#A94E26", Dark: "#F49C68"})
+	case "sql":
+		return lipgloss.NewStyle().Bold(true).
+			Foreground(lipgloss.AdaptiveColor{Light: "#7033A8", Dark: "#C8A0FF"})
 	default:
 		return brandStyle
 	}
@@ -57,6 +60,8 @@ func languageTag(domain string) string {
 		return "PY"
 	case "rust":
 		return "RS"
+	case "sql":
+		return "SQL"
 	default:
 		return "--"
 	}
@@ -65,12 +70,12 @@ func languageTag(domain string) string {
 // layout measures content in terminal cells. Bordered panels allocate four
 // horizontal cells for edges and spacing and two rows for their borders.
 type layout struct {
-	sideBySide  bool
-	compact     bool
-	leftWidth   int
-	rightWidth  int
-	listRows    int
-	detailRows  int
+	sideBySide bool
+	compact    bool
+	leftWidth  int
+	rightWidth int
+	listRows   int
+	detailRows int
 }
 
 func (m Model) geometry() layout {
@@ -233,9 +238,9 @@ func wrapText(s string, width int) string {
 // visible without navigating past longer prose.
 func entryDetail(e reference.Entry, width int) string {
 	lang := languageStyle(e.Domain)
-	meta := catalog.LanguageName(e.Domain)+" · "+e.Category+" · "+e.Kind
+	meta := catalog.LanguageName(e.Domain) + " · " + e.Category + " · " + e.Kind
 	if e.Package != "" {
-		meta += "  /  "+e.Package
+		meta += "  /  " + e.Package
 	}
 	rows := []string{
 		lang.Render(wrapText(e.Name, width)),
@@ -284,10 +289,25 @@ func (m *Model) refreshDetail() {
 }
 
 func (m Model) tabs() string {
-	labels := []string{"All", "Go", "Python", "Rust", "Compare"}
-	keys := []string{"", "go", "python", "rust", "compare"}
-	if m.width < 55 {
-		labels = []string{"All", "Go", "Py", "Rs", "Compare"}
+	keys := append([]string{""}, catalog.Languages...)
+	keys = append(keys, "compare")
+	labels := []string{"All"}
+	for _, lang := range catalog.Languages {
+		label := catalog.LanguageName(lang)
+		if m.width < 55 {
+			switch lang {
+			case "python":
+				label = "Py"
+			case "rust":
+				label = "Rs"
+			}
+		}
+		labels = append(labels, label)
+	}
+	if m.width < 45 {
+		labels = append(labels, "Cmp")
+	} else {
+		labels = append(labels, "Compare")
 	}
 	items := make([]string, 0, len(labels))
 	for i, label := range labels {
@@ -309,7 +329,7 @@ func (m Model) resultContent(l layout) string {
 	for pos := start; pos < end; pos++ {
 		entry := m.results[pos]
 		tag := languageTag(entry.Domain)
-		name := shorten(entry.Name, width-5)
+		name := shorten(entry.Name, width-3-lipgloss.Width(tag))
 		if pos == m.selected {
 			rows = append(rows, selectedStyle.Width(width).Render("› "+tag+" "+name))
 		} else {
@@ -329,7 +349,7 @@ func (m Model) View() string {
 	l := m.geometry()
 	header := brandStyle.Render("CodeLex")
 	if m.width >= 50 {
-		header += "  "+mutedStyle.Render("Offline programming dictionary")
+		header += "  " + mutedStyle.Render("Offline programming dictionary")
 	}
 
 	search := fitRow(m.input.View(), m.width)
@@ -345,7 +365,7 @@ func (m Model) View() string {
 	}
 	left := drawPanel(l.leftWidth, l.listRows, resultHeading, m.resultContent(l), l.compact)
 	right := drawPanel(l.rightWidth, l.detailRows, "Reference", m.detail.View(), l.compact)
-	body := left+"\n"+right
+	body := left + "\n" + right
 	if l.sideBySide {
 		body = lipgloss.JoinHorizontal(lipgloss.Top, left, " ", right)
 	}
