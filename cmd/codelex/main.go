@@ -17,7 +17,7 @@ import (
 const usage = `CodeLex — offline programming dictionary
 
 Usage:
-  codelex [--lang go|python|rust]       Interactive search
+  codelex [--lang go|python|rust|sql]       Interactive search
   codelex search QUERY [--lang LANG]    Search by goal, package, name
   codelex show NAME [--lang LANG]       Show exact reference(s)
   codelex compare QUERY                 Compare top results per language
@@ -28,6 +28,8 @@ Examples:
   codelex search "create a workspace"
   codelex search "parse JSON" --lang go
   codelex show os.ReadFile
+  codelex --lang sql
+  codelex search "join tables" --lang sql
   codelex compare "write a file"
 `
 
@@ -64,7 +66,7 @@ func parseArgs(args []string) (rest []string, lang string, err error) {
 		var ok bool
 		lang, ok = catalog.ParseLanguage(value)
 		if !ok || value == "" {
-			return nil, "", fmt.Errorf("unknown language %q (choose go, python, rust or all)", value)
+			return nil, "", fmt.Errorf("unknown language %q (choose go, python, rust, sql or all)", value)
 		}
 	}
 	return rest, lang, nil
