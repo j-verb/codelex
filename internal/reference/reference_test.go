@@ -23,7 +23,7 @@ func TestSearch(t *testing.T) {
 
 	tests := []struct {
 		query, lang, want string
-		first bool
+		first             bool
 	}{
 		{"os.ReadFile", "go", "os.ReadFile", true},
 		{"go.mod", "go", "go.mod", true},
@@ -130,6 +130,17 @@ func TestExpandedTasks(t *testing.T) {
 		{"create temporary file", "go", "os.CreateTemp"},
 		{"create temporary file", "python", "tempfile.TemporaryDirectory"},
 		{"create temporary file", "rust", "tempfile::tempdir"},
+		{"database transaction commit", "go", "sql.DB.BeginTx"},
+		{"database transaction commit", "python", "sqlite3.Connection.commit"},
+		{"database transaction commit", "rust", "rusqlite::Connection::transaction"},
+		{"database single row query", "go", "sql.DB.QueryRowContext"},
+		{"database single row query", "python", "sqlite3.Cursor.fetchone"},
+		{"database single row query", "rust", "rusqlite::Connection::query_row"},
+		{"replace text", "go", "strings.ReplaceAll"},
+		{"replace text", "python", "str.replace"},
+		{"replace text", "rust", "str::replace"},
+		{"file metadata size", "python", "pathlib.Path.stat"},
+		{"file metadata size", "rust", "std::fs::metadata"},
 	}
 	for _, tc := range tests {
 		t.Run(tc.lang+"/"+tc.query, func(t *testing.T) {
