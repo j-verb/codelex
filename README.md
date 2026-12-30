@@ -62,10 +62,14 @@ function is interchangeable.
 
 ## Catalog
 
-The expanded preview includes 256 curated entries: 83 Go, 80 Python, 93 Rust.
-New coverage includes collections, strings, regular expressions, directory
+The expanded catalog includes 355 curated entries: 115 Go, 113 Python, 127 Rust.
+Coverage includes collections, strings, regular expressions, directory
 traversal, temporary files, CSV, SQLite, concurrency primitives, error
 handling, subprocesses, time, hashing, debugging, testing and developer tools.
+The latest 99 entries extend parameterized SQL queries, transactions, prepared
+statements, nullable values, result iteration, collection operations, text
+conversion, file metadata, testing and build tooling. These are language-specific
+database APIs, not a separate SQL-language catalog.
 It covers common operations, language constructs, workspace and project files,
 dependency tools, standard-library packages, and a few widely used external
 crates. Examples and source links are informational, never executed or opened
@@ -122,7 +126,7 @@ Linux Explorer.
 - Repeat search offline.
 - Compare "connect sqlite database", "sort a list", "read csv",
   "run external command", "split text", and "check file exists".
-- Browse with no query and confirm all 256 entries are accessible.
+- Browse with no query and confirm all 355 entries are accessible.
 
 The project owner reported successful local builds and tests for the initial
 and expanded previews and approved the revised terminal layout. Automated CI
