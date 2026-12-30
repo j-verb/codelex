@@ -27,6 +27,23 @@ and review the resulting module files. The pure-Go SQLite driver includes FTS5 a
 does not require an external SQLite executable. Python and Rust installations
 are not needed to use the reference.
 
+Run build commands from the repository root (the directory containing `go.mod`).
+The executable above is `build/codelex`, not a binary under `cmd/codelex`.
+When updating an existing checkout, run `git pull --ff-only` and rebuild. If you
+prefer the executable in the repository root, use `go build -o codelex ./cmd/codelex`
+and launch `./codelex` instead of `./build/codelex`.
+
+### Optional user-local installation
+
+From the repository root after building to `build/codelex`:
+
+```sh
+install -Dm755 build/codelex ~/.local/bin/codelex
+```
+
+Ensure `~/.local/bin` is on your PATH. Repeat the install after rebuilding
+so the command `codelex` uses the newest executable.
+
 ## Use
 
 ```sh
@@ -86,6 +103,12 @@ are labeled separately from SQL statements.
 
 For a tmux pane dedicated to the database reference, start it with
 `./build/codelex --lang sql`. Tab still switches to the other languages.
+If you installed CodeLex into `~/.local/bin`, create a dedicated tmux window:
+
+```sh
+tmux new-window -n SQL "$HOME/.local/bin/codelex --lang sql"
+```
+
 The compact layout supports panes of at least 35 columns by 12 rows; enlarge
 the pane if you need more room to read longer examples.
 It covers common operations, language constructs, workspace and project files,
@@ -149,7 +172,7 @@ Linux Explorer.
   "run external command", "split text", and "check file exists".
 - Browse with no query and confirm all 485 entries are accessible.
 
-Shared and SQLite-specific SQL examples are exercised against disposable
+All 91 shared and SQLite-specific SQL examples are exercised against disposable
 in-memory SQLite fixtures in the catalog tests. PostgreSQL-only statements
 and external CLI examples require their own environments and are not executed
 by CodeLex or this test suite.
