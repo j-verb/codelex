@@ -141,6 +141,16 @@ func TestExpandedTasks(t *testing.T) {
 		{"replace text", "rust", "str::replace"},
 		{"file metadata size", "python", "pathlib.Path.stat"},
 		{"file metadata size", "rust", "std::fs::metadata"},
+		{"join tables", "sql", "INNER JOIN"},
+		{"count rows", "sql", "COUNT"},
+		{"create table", "sql", "CREATE TABLE"},
+		{"database transaction commit", "sql", "COMMIT"},
+		{"list tables", "sql", "SQLite .tables"},
+		{"list tables", "sql", "psql list tables"},
+		{"stored procedure", "sql", "CREATE PROCEDURE / CALL"},
+		{"explain query plan", "sql", "SQLite EXPLAIN QUERY PLAN"},
+		{"foreign key", "sql", "FOREIGN KEY"},
+		{"running total", "sql", "Running total"},
 	}
 	for _, tc := range tests {
 		t.Run(tc.lang+"/"+tc.query, func(t *testing.T) {
